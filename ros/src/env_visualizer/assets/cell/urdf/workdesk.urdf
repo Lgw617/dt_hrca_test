@@ -1,0 +1,16 @@
+<robot name="workdesk">
+    <link name="base">
+        <visual>
+            <origin rpy="1.5708 0 0" xyz="0 0 0"/>
+            <geometry>
+                <mesh filename="package://env_visualizer/assets/cell/meshes/workdesk.obj" scale="0.01 0.01 0.01"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin rpy="1.5708 0 0" xyz="0 0 0"/>
+            <geometry>
+                <mesh filename="package://env_visualizer/assets/cell/meshes/workdesk.obj" scale="0.01 0.01 0.01"/>
+            </geometry>
+        </collision>
+    </link>
+</robot>

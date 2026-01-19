@@ -1,0 +1,10 @@
+(cl:defpackage hrca_sim_controller-srv
+  (:use )
+  (:export
+   "TRIGGERSIMULATION"
+   "<TRIGGERSIMULATION-REQUEST>"
+   "TRIGGERSIMULATION-REQUEST"
+   "<TRIGGERSIMULATION-RESPONSE>"
+   "TRIGGERSIMULATION-RESPONSE"
+  ))
+

@@ -1,0 +1,36 @@
+<launch>
+  <arg name="x" default="-1.2"/>
+  <arg name="y" default="0.0"/>
+  <arg name="z" default="0.8"/>
+  <arg name="fake_execution_type" default="interpolate"/>
+
+  <!-- 1. 加载 URDF 到全局 /robot_description -->
+  <param name="robot_description"
+         command="$(find xacro)/xacro $(find franka_description)/robots/franka_panda.urdf hand:=true" />
+
+  <!-- 2. 发布静态 TF: world -> panda_link0（定位底座） -->
+  <node pkg="tf2_ros" type="static_transform_publisher"
+        name="world_to_panda_base"
+        args="$(arg x) $(arg y) $(arg z) 0 0 0 world panda_link0" />
+
+  <!-- 3. joint_state_publisher（发布到 /joint_states） -->
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
+    <param name="use_gui" value="false"/>
+    <rosparam param="source_list">[/move_group/fake_controller_joint_states]</rosparam>
+  </node>
+
+  <!-- 4. robot_state_publisher（订阅 /joint_states，发布 TF） -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+
+  <rosparam file="$(find franka_moveit_config)/config/fake_controllers.yaml" 
+            ns="move_group" />
+
+  <!-- 5. 启动 MoveIt（使用全局命名空间的 URDF 和 joint_states） -->
+  <include file="$(find franka_moveit_config)/launch/move_group.launch">
+    <arg name="allow_trajectory_execution" value="true"/>
+    <arg name="moveit_controller_manager" value="fake"/>
+    <arg name="fake_execution_type" value="interpolate"/>
+    <arg name="publish_monitored_planning_scene" value="true"/>
+    <arg name="load_robot_description" value="false"/>
+  </include>
+</launch>

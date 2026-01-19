@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- 1. 加载环境（场景 + RViz） -->
+  <include file="$(find env_visualizer)/launch/env.launch" />
+
+  <!-- 2. 启动仿真控制器（提供 /simulation/trigger 服务） -->
+  <node name="simulation_controller" pkg="hrca_sim_controller" type="simulation_controller.py" output="screen" />
+
+  <!-- 3. 启动 SMPL 可视化器（默认暂停，等待 /simulation/running） -->
+  <include file="$(find smpl_visualizer)/launch/smpl_visualizer.launch" />
+</launch>

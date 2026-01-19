@@ -1,0 +1,24 @@
+<launch>
+  <!-- 启动 smpl_visualizer，默认初始暂停，等待 /simulation/running 指令 -->
+  <!--  -->
+  <node name="smpl_visualizer" pkg="smpl_visualizer" type="smpl_rviz_visualizer.py" output="screen">
+    <!-- GLAMR 数据 -->
+    <param name="pkl_file" value="/home/heinrich/isaacgym/DT_HRCA_TEST/GLAMR-main/out/glamr_dynamic/assembly_1/grecon/assembly_1_seed1.pkl" />
+    <param name="person_id" value="0" />
+
+    <!-- 坐标系与显示 -->
+    <param name="frame_id" value="world" />
+    <param name="scale_factor" value="1.0" />
+    <param name="queue_size" value="100" />
+    <param name="rate" value="30" />
+
+    <!-- SMPL 模型路径和性别 -->
+    <param name="smpl_model_path" value="/home/heinrich/isaacgym/DT_HRCA_TEST/GLAMR-main/data/body_models/smpl/SMPL_NEUTRAL.pkl" />
+    <param name="gender" value="neutral" />
+    
+    <param name="global_yaw_offset" value="-1.5708" /> <!-- -90 degrees in radians -->
+
+    <!-- 可选：model_type 默认是 'smpl'，一般不用改 -->
+    <!-- <param name="model_type" value="smpl" /> -->
+  </node>
+</launch>

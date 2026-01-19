@@ -1,0 +1,4 @@
+bool start          # true = 开始, false = 暂停
+---
+bool success
+string message

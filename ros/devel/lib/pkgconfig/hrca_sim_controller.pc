@@ -1,0 +1,8 @@
+prefix=/home/heinrich/isaacgym/DT_HRCA_TEST/ros/devel
+
+Name: hrca_sim_controller
+Description: Description of hrca_sim_controller
+Version: 0.0.0
+Cflags: -I/home/heinrich/isaacgym/DT_HRCA_TEST/ros/devel/include
+Libs: -L${prefix}/lib 
+Requires: rospy std_msgs message_runtime

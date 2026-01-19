@@ -1,0 +1,22 @@
+<launch>
+  <arg name="x" default="2.0"/>
+  <arg name="y" default="0.0"/>
+  <arg name="z" default="0.0"/>
+
+  <group ns="table">
+    <!-- robot_description in /table namespace -->
+    <param name="robot_description" textfile="$(find env_visualizer)/assets/cell/urdf/workdesk.urdf" />
+
+    <!-- robot_state_publisher runs inside /table namespace -->
+    <node name="robot_state_publisher"
+          pkg="robot_state_publisher"
+          type="robot_state_publisher"
+          output="screen" />
+    <!-- TF frames will be published as table/base automatically -->
+  </group>
+
+  <!-- Static transform: world -> table/base -->
+  <node pkg="tf2_ros" type="static_transform_publisher"
+        name="table_tf"
+        args="$(arg x) $(arg y) $(arg z) 0 0 0 1 world table/base" />
+</launch>

@@ -1,0 +1,2 @@
+env_visualizer:franka_description:franka_moveit_config:hrca_sim_controller:smpl_visualizer
+-DCATKIN_DEVEL_PREFIX=/home/heinrich/isaacgym/DT_HRCA_TEST/ros/devel -DCMAKE_INSTALL_PREFIX=/home/heinrich/isaacgym/DT_HRCA_TEST/ros/install -G Unix Makefiles

@@ -1,0 +1,22 @@
+<launch>
+  <arg name="x" default="0.0"/>
+  <arg name="y" default="0.0"/>
+  <arg name="z" default="0.0"/>
+
+  <group ns="agv">
+    <!-- robot_description in /agv namespace -->
+    <param name="robot_description" textfile="$(find env_visualizer)/assets/cell/urdf/agv.urdf" />
+
+    <!-- robot_state_publisher in /agv namespace -->
+    <node name="robot_state_publisher"
+          pkg="robot_state_publisher"
+          type="robot_state_publisher"
+          output="screen" />
+  </group>
+
+  <!-- Static transform: world -> agv/base -->
+  <node pkg="tf2_ros" type="static_transform_publisher"
+        name="agv_tf_broadcaster"
+        output="screen"
+        args="$(arg x) $(arg y) $(arg z) 0 0 0 1 world agv/base" />
+</launch>
